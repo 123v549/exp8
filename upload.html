@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Digit Recognition</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0d9d9;
+        }
+        .container {
+            width: 400px;
+            margin: 80px auto;
+            padding: 20px;
+            background: rgb(231, 180, 180);
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        button {
+            padding: 8px 16px;
+            cursor: pointer;
+            color: white;
+            background:green;
+        }
+        button:hover {
+            background: #ff5252;
+            color: white;
+        }
+        img {
+            margin-top: 10px;
+            border: 1px solid #c70000;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+    <h2>Upload Image for Digit Recognition</h2>
+
+    <form id="uploadForm" enctype="multipart/form-data">
+        <input type="file" name="file" accept="image/*" required><br><br>
+        <button type="submit">Predict</button>
+    </form>
+
+    <div id="result"></div>
+</div>
+
+<script>
+document.getElementById("uploadForm").onsubmit = async function(e) {
+    e.preventDefault();
+
+    const formData = new FormData(this);
+
+    const response = await fetch("/predict", {
+        method: "POST",
+        body: formData
+    });
+
+    const data = await response.json();
+
+    if (data.prediction !== undefined) {
+        document.getElementById("result").innerHTML =
+            "<p><b>Predicted Digit:</b> " + data.prediction + "</p>" +
+            "<img src='/static/uploads/" + data.filename + "' width='100'>";
+    } else {
+        document.getElementById("result").innerHTML =
+            "<p style='color:red;'>" + data.error + "</p>";
+    }
+};
+</script>
+
+</body>
+</html>
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Digit Recognition</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            background: #ffffff;
+            width: 380px;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        input[type="file"] {
+            border: 2px dashed #667eea;
+            padding: 10px;
+            width: 100%;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 10px 25px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+
+        img {
+            margin-top: 10px;
+            border-radius: 6px;
+            border: 2px solid #ddd;
+        }
+
+        .confidence {
+            font-size: 14px;
+            color: #555;
+        }
+
+        .error {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🧠 Digit Recognition</h2>
+
+    <form id="uploadForm" enctype="multipart/form-data">
+        <input type="file" name="file" accept="image/*" required>
+        <br>
+        <button type="submit">Predict</button>
+    </form>
+
+    <div id="result"></div>
+</div>
+
+<script>
+document.getElementById('uploadForm').onsubmit = async function(e) {
+    e.preventDefault();
+
+    const formData = new FormData(e.target);
+    const res = await fetch('/predict', {
+        method: 'POST',
+        body: formData
+    });
+
+    const out = await res.json();
+    const resultDiv = document.getElementById('result');
+
+    if (out.prediction !== undefined) {
+        resultDiv.innerHTML = `
+            <p>Predicted Digit: <b>${out.prediction}</b></p>
+            <p class="confidence">Confidence: ${(out.confidence * 100).toFixed(2)}%</p>
+            <img src="/static/uploads/${out.filename}" width="120">
+        `;
+    } else {
+        resultDiv.innerHTML = `<p class="error">${out.error}</p>`;
+    }
+};
+</script>
+
+</body>
+</html> -->
